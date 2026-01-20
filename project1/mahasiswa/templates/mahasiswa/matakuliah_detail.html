@@ -1,0 +1,107 @@
+{% extends 'mahasiswa/base.html' %}
+
+{% block content %}
+<div class="page-header mb-4">
+    <div class="d-flex justify-content-between align-items-start">
+        <div>
+            <h1><i class="bi bi-book-fill" style="color: var(--accent);"></i> Detail Mata Kuliah</h1>
+            <p class="text-muted mb-0">Informasi lengkap mata kuliah</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{% url 'matakuliah_update' matakuliah.pk %}" class="btn btn-warning">
+                <i class="bi bi-pencil-fill"></i> Edit
+            </a>
+            <a href="{% url 'matakuliah_delete' matakuliah.pk %}" class="btn btn-danger">
+                <i class="bi bi-trash-fill"></i> Hapus
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Informasi Mata Kuliah -->
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-info-circle-fill" style="color: var(--accent);"></i> Informasi Mata Kuliah</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <td width="40%" class="text-muted">Nama Mata Kuliah</td>
+                        <td><strong>{{ matakuliah.nama_mk }}</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Kode Mata Kuliah</td>
+                        <td><span class="badge bg-secondary">{{ matakuliah.kode_mk }}</span></td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">SKS</td>
+                        <td><span class="badge bg-info">{{ matakuliah.sks }} SKS</span></td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Semester</td>
+                        <td>{{ matakuliah.get_semester_display }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Dosen Pengampu</td>
+                        <td>
+                            {% if matakuliah.dosen_mk %}
+                            <a href="{% url 'dosen_detail' matakuliah.dosen_mk.pk %}">{{ matakuliah.dosen_mk.nama }}</a>
+                            {% else %}
+                            <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Jumlah Mahasiswa</td>
+                        <td><span class="badge bg-success">{{ matakuliah.jumlah_mahasiswa }} Mahasiswa</span></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mahasiswa yang Mengambil -->
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-people-fill" style="color: var(--accent);"></i> Mahasiswa yang Mengambil</h5>
+            </div>
+            <div class="card-body">
+                {% if mahasiswa_list %}
+                <div class="list-group list-group-flush" style="max-height: 400px; overflow-y: auto;">
+                    {% for mhs in mahasiswa_list %}
+                    <a href="{% url 'mahasiswa_detail' mhs.pk %}" class="list-group-item list-group-item-action">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1">{{ mhs.nama }}</h6>
+                                <small class="text-muted">
+                                    <span class="badge bg-secondary me-1">{{ mhs.npm }}</span>
+                                    {% if mhs.jurusan %}
+                                    <span class="badge" style="background: var(--accent);">{{ mhs.jurusan.nama }}</span>
+                                    {% endif %}
+                                </small>
+                            </div>
+                            <i class="bi bi-chevron-right"></i>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-4 text-muted">
+                    <i class="bi bi-inbox display-4"></i>
+                    <p class="mt-2">Belum ada mahasiswa yang mengambil</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a href="{% url 'matakuliah_list' %}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Kembali ke Daftar
+    </a>
+</div>
+{% endblock %}

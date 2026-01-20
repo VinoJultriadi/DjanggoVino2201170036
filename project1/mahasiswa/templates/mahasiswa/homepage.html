@@ -1,0 +1,479 @@
+{% extends 'mahasiswa/base.html' %}
+
+{% block content %}
+<!-- Welcome Section -->
+<div class="page-header mb-4">
+    <div class="text-center">
+        <h1 class="mb-2">
+            <i class="bi bi-house-door-fill" style="color: var(--accent);"></i> 
+            Selamat Datang di Sistem Mahasiswa
+        </h1>
+        <p class="text-muted">Kelola Data Mahasiswa dan Jurusan Dengan Mudah dan Efisien</p>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row g-4 mb-4">
+    <!-- Total Mahasiswa -->
+    <div class="col-md-3">
+        <div class="card border-0" style="background: linear-gradient(135deg, var(--accent) 0%, #0096b8 100%);">
+            <div class="card-body text-white p-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-white-50 mb-2 text-uppercase" style="font-size: 0.875rem; letter-spacing: 0.5px;">Total Mahasiswa</h6>
+                        <h2 class="mb-0 fw-bold">{{ total_mahasiswa }}</h2>
+                        <small class="text-white-50">Mahasiswa Terdaftar</small>
+                    </div>
+                    <div class="bg-white bg-opacity-25 p-3 rounded-circle">
+                        <i class="bi bi-people-fill" style="font-size: 2.5rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Total Jurusan -->
+    <div class="col-md-3">
+        <div class="card border-0" style="background: linear-gradient(135deg, var(--primary) 0%, #1a252f 100%);">
+            <div class="card-body text-white p-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-white-50 mb-2 text-uppercase" style="font-size: 0.875rem; letter-spacing: 0.5px;">Total Jurusan</h6>
+                        <h2 class="mb-0 fw-bold">{{ total_jurusan }}</h2>
+                        <small class="text-white-50">Jurusan Aktif</small>
+                    </div>
+                    <div class="bg-white bg-opacity-25 p-3 rounded-circle">
+                        <i class="bi bi-building" style="font-size: 2.5rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Total Dosen -->
+    <div class="col-md-3">
+        <div class="card border-0" style="background: linear-gradient(135deg, #06d6a0 0%, #05b88c 100%);">
+            <div class="card-body text-white p-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-white-50 mb-2 text-uppercase" style="font-size: 0.875rem; letter-spacing: 0.5px;">Total Dosen</h6>
+                        <h2 class="mb-0 fw-bold">{{ total_dosen }}</h2>
+                        <small class="text-white-50">Dosen Tersedia</small>
+                    </div>
+                    <div class="bg-white bg-opacity-25 p-3 rounded-circle">
+                        <i class="bi bi-person-badge-fill" style="font-size: 2.5rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Total Mata Kuliah -->
+    <div class="col-md-3">
+        <div class="card border-0" style="background: linear-gradient(135deg, #f77f00 0%, #d96d00 100%);">
+            <div class="card-body text-white p-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-white-50 mb-2 text-uppercase" style="font-size: 0.875rem; letter-spacing: 0.5px;">Total Mata Kuliah</h6>
+                        <h2 class="mb-0 fw-bold">{{ total_matakuliah }}</h2>
+                        <small class="text-white-50">Mata Kuliah Aktif</small>
+                    </div>
+                    <div class="bg-white bg-opacity-25 p-3 rounded-circle">
+                        <i class="bi bi-book-fill" style="font-size: 2.5rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="card mb-4">
+    <div class="card-header">
+        <h5 class="mb-0">
+            <i class="bi bi-lightning-fill" style="color: var(--accent);"></i> Quick Actions
+        </h5>
+    </div>
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-3 col-6">
+                <a href="{% url 'mahasiswa_create' %}" class="btn btn-primary w-100 py-3">
+                    <i class="bi bi-person-plus-fill d-block mb-2" style="font-size: 2rem;"></i>
+                    <span>Tambah Mahasiswa</span>
+                </a>
+            </div>
+            <div class="col-md-3 col-6">
+                <a href="{% url 'jurusan_create' %}" class="btn btn-success w-100 py-3">
+                    <i class="bi bi-building-add d-block mb-2" style="font-size: 2rem;"></i>
+                    <span>Tambah Jurusan</span>
+                </a>
+            </div>
+            <div class="col-md-3 col-6">
+                <a href="{% url 'dosen_create' %}" class="btn btn-info w-100 py-3">
+                    <i class="bi bi-person-fill-add d-block mb-2" style="font-size: 2rem;"></i>
+                    <span>Tambah Dosen</span>
+                </a>
+            </div>
+            <div class="col-md-3 col-6">
+                <a href="{% url 'matakuliah_create' %}" class="btn btn-warning w-100 py-3">
+                    <i class="bi bi-book-half d-block mb-2" style="font-size: 2rem;"></i>
+                    <span>Tambah Mata Kuliah</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Grafik Statistik Per Jurusan -->
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-bar-chart-fill" style="color: var(--accent);"></i> Statistik Per Jurusan
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if jurusan_stats %}
+                <canvas id="jurusanChart"></canvas>
+                {% else %}
+                <div class="text-center py-4 text-muted">
+                    <i class="bi bi-inbox display-4"></i>
+                    <p class="mt-2">Belum ada data jurusan</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Grafik Overview Data -->
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-pie-chart-fill" style="color: var(--accent);"></i> Overview Data
+                </h5>
+            </div>
+            <div class="card-body d-flex align-items-center justify-content-center">
+                <div style="max-width: 350px; max-height: 350px;">
+                    <canvas id="overviewChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Row 2: Dosen dan Mata Kuliah Terbaru -->
+<div class="row g-4 mt-1">
+    <!-- Dosen Terbaru -->
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-person-badge-fill" style="color: #06d6a0;"></i> Dosen Terbaru
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if recent_dosen %}
+                <div class="list-group list-group-flush">
+                    {% for dosen in recent_dosen %}
+                    <div class="list-group-item border-0 px-0">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-success bg-opacity-10 p-2 rounded-circle me-3">
+                                    <i class="bi bi-person-workspace" style="color: #06d6a0;"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0">{{ dosen.nama }}</h6>
+                                    <small class="text-muted">
+                                        <span class="badge bg-secondary me-1">{{ dosen.nidn }}</span>
+                                        {% if dosen.homebase %}
+                                        <span class="badge bg-success">{{ dosen.homebase.nama }}</span>
+                                        {% endif %}
+                                    </small>
+                                </div>
+                            </div>
+                            <a href="{% url 'dosen_detail' dosen.pk %}" class="btn btn-sm btn-outline-success">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="text-center mt-3">
+                    <a href="{% url 'dosen_list' %}" class="btn btn-sm btn-outline-success">
+                        Lihat Semua <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+                {% else %}
+                <div class="text-center py-4 text-muted">
+                    <i class="bi bi-inbox display-4"></i>
+                    <p class="mt-2">Belum ada data dosen</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Mata Kuliah Terbaru -->
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-book-fill" style="color: #f77f00;"></i> Mata Kuliah Terbaru
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if recent_matakuliah %}
+                <div class="list-group list-group-flush">
+                    {% for mk in recent_matakuliah %}
+                    <div class="list-group-item border-0 px-0">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-warning bg-opacity-10 p-2 rounded-circle me-3">
+                                    <i class="bi bi-journal-code" style="color: #f77f00;"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0">{{ mk.nama_mk }}</h6>
+                                    <small class="text-muted">
+                                        <span class="badge bg-secondary me-1">{{ mk.kode_mk }}</span>
+                                        <span class="badge bg-warning text-dark">{{ mk.sks }} SKS</span>
+                                        {% if mk.dosen_mk %}
+                                        <span class="badge bg-info">{{ mk.dosen_mk.nama }}</span>
+                                        {% endif %}
+                                    </small>
+                                </div>
+                            </div>
+                            <a href="{% url 'matakuliah_detail' mk.pk %}" class="btn btn-sm btn-outline-warning">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="text-center mt-3">
+                    <a href="{% url 'matakuliah_list' %}" class="btn btn-sm btn-outline-warning">
+                        Lihat Semua <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+                {% else %}
+                <div class="text-center py-4 text-muted">
+                    <i class="bi bi-inbox display-4"></i>
+                    <p class="mt-2">Belum ada data mata kuliah</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Data untuk Charts dalam format JSON -->
+<script type="application/json" id="jurusanStatsData">
+    {
+        "stats": [
+            {% if jurusan_stats %}
+                {% for jurusan in jurusan_stats %}
+                {
+                    "nama": "{{ jurusan.nama|escapejs }}",
+                    "jumlah_mahasiswa": {{ jurusan.jumlah_mahasiswa }}
+                }{% if not forloop.last %},{% endif %}
+                {% endfor %}
+            {% endif %}
+        ]
+    }
+</script>
+
+<script type="application/json" id="overviewStatsData">
+    {
+        "total_mahasiswa": {{ total_mahasiswa|default:0 }},
+        "total_dosen": {{ total_dosen|default:0 }},
+        "total_matakuliah": {{ total_matakuliah|default:0 }},
+        "total_jurusan": {{ total_jurusan|default:0 }}
+    }
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Color palette
+    const colors = {
+        primary: '#2c3e50',
+        accent: '#00b4d8',
+        success: '#06d6a0',
+        warning: '#f77f00',
+        danger: '#ef476f',
+        info: '#00b4d8',
+        purple: '#9b59b6',
+        indigo: '#6366f1'
+    };
+
+    // Gradient colors for charts
+    const gradientColors = [
+        colors.accent,
+        colors.success,
+        colors.warning,
+        colors.purple,
+        colors.indigo,
+        colors.danger
+    ];
+
+    // Parse data dari JSON
+    const jurusanStatsElement = document.getElementById('jurusanStatsData');
+    const overviewStatsElement = document.getElementById('overviewStatsData');
+    
+    const jurusanStats = JSON.parse(jurusanStatsElement.textContent);
+    const overviewStats = JSON.parse(overviewStatsElement.textContent);
+
+    // ========== BAR CHART - Statistik Per Jurusan ==========
+    const jurusanCtx = document.getElementById('jurusanChart');
+    if (jurusanCtx && jurusanStats.stats.length > 0) {
+        const labels = jurusanStats.stats.map(item => item.nama);
+        const data = jurusanStats.stats.map(item => item.jumlah_mahasiswa);
+        
+        const jurusanData = {
+            labels: labels,
+            datasets: [{
+                label: 'Jumlah Mahasiswa',
+                data: data,
+                backgroundColor: gradientColors.slice(0, jurusanStats.stats.length),
+                borderColor: gradientColors.slice(0, jurusanStats.stats.length),
+                borderWidth: 2,
+                borderRadius: 8,
+                borderSkipped: false,
+            }]
+        };
+
+        new Chart(jurusanCtx, {
+            type: 'bar',
+            data: jurusanData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    title: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        padding: 12,
+                        borderRadius: 8,
+                        titleFont: {
+                            size: 14,
+                            weight: 'bold'
+                        },
+                        bodyFont: {
+                            size: 13
+                        },
+                        callbacks: {
+                            label: function(context) {
+                                return 'Mahasiswa: ' + context.parsed.y;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1,
+                            font: {
+                                size: 12
+                            }
+                        },
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            font: {
+                                size: 12
+                            },
+                            maxRotation: 45,
+                            minRotation: 0
+                        },
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    // ========== DOUGHNUT CHART - Overview Data ==========
+    const overviewCtx = document.getElementById('overviewChart');
+    if (overviewCtx) {
+        const overviewData = {
+            labels: ['Mahasiswa', 'Dosen', 'Mata Kuliah', 'Jurusan'],
+            datasets: [{
+                data: [
+                    overviewStats.total_mahasiswa,
+                    overviewStats.total_dosen,
+                    overviewStats.total_matakuliah,
+                    overviewStats.total_jurusan
+                ],
+                backgroundColor: [
+                    colors.accent,
+                    colors.success,
+                    colors.warning,
+                    colors.primary
+                ],
+                borderColor: '#ffffff',
+                borderWidth: 3,
+                hoverOffset: 15
+            }]
+        };
+
+        new Chart(overviewCtx, {
+            type: 'doughnut',
+            data: overviewData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 15,
+                            font: {
+                                size: 13,
+                                weight: '500'
+                            },
+                            usePointStyle: true,
+                            pointStyle: 'circle'
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        padding: 12,
+                        borderRadius: 8,
+                        titleFont: {
+                            size: 14,
+                            weight: 'bold'
+                        },
+                        bodyFont: {
+                            size: 13
+                        },
+                        callbacks: {
+                            label: function(context) {
+                                const label = context.label || '';
+                                const value = context.parsed || 0;
+                                const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                const percentage = ((value / total) * 100).toFixed(1);
+                                return label + ': ' + value + ' (' + percentage + '%)';
+                            }
+                        }
+                    }
+                },
+                cutout: '65%'
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

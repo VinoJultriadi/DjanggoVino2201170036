@@ -1,0 +1,212 @@
+{% extends 'mahasiswa/base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+            <h1><i class="bi bi-people-fill" style="color: var(--accent);"></i> Daftar Mahasiswa</h1>
+            <p class="text-muted mb-0">Kelola dan pantau data mahasiswa</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{% url 'export_mahasiswa_excel' %}" class="btn btn-success">
+                <i class="bi bi-file-earmark-excel"></i> Export Excel
+            </a>
+            <a href="{% url 'mahasiswa_create' %}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Tambah Mahasiswa
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Search & Filter -->
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-5">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input type="text" name="search" class="form-control" 
+                           placeholder="Cari nama, NPM, atau email..." 
+                           value="{{ search_query }}">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <select name="jurusan" class="form-select">
+                    <option value="">Semua Jurusan</option>
+                    {% for jur in all_jurusan %}
+                    <option value="{{ jur.id }}" {% if jurusan_filter == jur.id|stringformat:"s" %}selected{% endif %}>
+                        {{ jur.nama }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4">
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary flex-grow-1">
+                        <i class="bi bi-funnel"></i> Filter
+                    </button>
+                    <a href="{% url 'mahasiswa_list' %}" class="btn btn-secondary">
+                        <i class="bi bi-x-circle"></i> Reset
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        {% if mahasiswa %}
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th width="4%" class="text-center">No</th>
+                        <th width="5%" class="text-center">Foto</th>
+                        <th width="20%">Nama</th>
+                        <th width="12%">NPM</th>
+                        <th width="18%">Email</th>
+                        <th width="13%">Jurusan</th>
+                        <th width="10%">Status</th>
+                        <th width="18%" class="text-center">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for mhs in mahasiswa %}
+                    <tr>
+                        <td class="text-center text-muted">{{ forloop.counter|add:mahasiswa.start_index }}</td>
+                        <td class="text-center">
+                            <img src="{{ mhs.get_photo_url }}" alt="{{ mhs.nama }}" 
+                                 class="rounded-circle" style="width: 35px; height: 35px; object-fit: cover;">
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div>
+                                    <strong>{{ mhs.nama }}</strong>
+                                    {% if mhs.jenis_kelamin %}
+                                    <small class="text-muted d-block">
+                                        <i class="bi bi-gender-{{ mhs.jenis_kelamin|lower }}"></i> 
+                                        {{ mhs.get_jenis_kelamin_display }}
+                                    </small>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="badge bg-secondary">{{ mhs.npm }}</span></td>
+                        <td class="text-muted small">{{ mhs.email }}</td>
+                        <td>
+                            {% if mhs.jurusan %}
+                            <span class="badge" style="background: var(--accent);">{{ mhs.jurusan.nama }}</span>
+                            {% else %}
+                            <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if mhs.status == 'AKTIF' %}
+                            <span class="badge bg-success">{{ mhs.get_status_display }}</span>
+                            {% elif mhs.status == 'ALUMNI' %}
+                            <span class="badge bg-info">{{ mhs.get_status_display }}</span>
+                            {% else %}
+                            <span class="badge bg-secondary">{{ mhs.get_status_display }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="d-flex gap-2 justify-content-center">
+                                <a href="{% url 'mahasiswa_detail' mhs.pk %}" 
+                                   class="btn btn-sm btn-info" 
+                                   title="Detail">
+                                    <i class="bi bi-eye-fill"></i>
+                                </a>
+                                <a href="{% url 'mahasiswa_update' mhs.pk %}" 
+                                   class="btn btn-sm btn-warning" 
+                                   title="Edit">
+                                    <i class="bi bi-pencil-fill"></i>
+                                </a>
+                                <a href="{% url 'mahasiswa_delete' mhs.pk %}" 
+                                   class="btn btn-sm btn-danger" 
+                                   title="Hapus">
+                                    <i class="bi bi-trash-fill"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        {% if mahasiswa.has_other_pages %}
+        <div class="p-3 border-top">
+            <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-center mb-0">
+                    {% if mahasiswa.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page=1{% if search_query %}&search={{ search_query }}{% endif %}{% if jurusan_filter %}&jurusan={{ jurusan_filter }}{% endif %}">
+                            <i class="bi bi-chevron-double-left"></i>
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ mahasiswa.previous_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if jurusan_filter %}&jurusan={{ jurusan_filter }}{% endif %}">
+                            <i class="bi bi-chevron-left"></i>
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    {% for num in mahasiswa.paginator.page_range %}
+                        {% if mahasiswa.number == num %}
+                        <li class="page-item active">
+                            <span class="page-link">{{ num }}</span>
+                        </li>
+                        {% elif num > mahasiswa.number|add:'-3' and num < mahasiswa.number|add:'3' %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ num }}{% if search_query %}&search={{ search_query }}{% endif %}{% if jurusan_filter %}&jurusan={{ jurusan_filter }}{% endif %}">{{ num }}</a>
+                        </li>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if mahasiswa.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ mahasiswa.next_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if jurusan_filter %}&jurusan={{ jurusan_filter }}{% endif %}">
+                            <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ mahasiswa.paginator.num_pages }}{% if search_query %}&search={{ search_query }}{% endif %}{% if jurusan_filter %}&jurusan={{ jurusan_filter }}{% endif %}">
+                            <i class="bi bi-chevron-double-right"></i>
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </nav>
+            <div class="text-center text-muted mt-3">
+                <small>Menampilkan {{ mahasiswa.start_index }} - {{ mahasiswa.end_index }} dari {{ mahasiswa.paginator.count }} mahasiswa</small>
+            </div>
+        </div>
+        {% endif %}
+        {% else %}
+        <div class="text-center py-5">
+            <div class="mb-4">
+                <i class="bi bi-inbox display-1" style="color: var(--border-color);"></i>
+            </div>
+            <h5 class="text-muted mb-3">
+                {% if search_query or jurusan_filter %}
+                Tidak ada hasil yang ditemukan
+                {% else %}
+                Belum ada data mahasiswa
+                {% endif %}
+            </h5>
+            {% if search_query or jurusan_filter %}
+            <a href="{% url 'mahasiswa_list' %}" class="btn btn-secondary">
+                <i class="bi bi-x-circle"></i> Reset Filter
+            </a>
+            {% else %}
+            <a href="{% url 'mahasiswa_create' %}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Tambah Mahasiswa Pertama
+            </a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

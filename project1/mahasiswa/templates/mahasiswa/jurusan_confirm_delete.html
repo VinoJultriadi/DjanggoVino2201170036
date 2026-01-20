@@ -1,0 +1,66 @@
+{% extends 'mahasiswa/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card border-0" style="box-shadow: 0 4px 16px rgba(239, 71, 111, 0.15);">
+            <div class="card-header" style="background: rgba(239, 71, 111, 0.05); border-bottom: 2px solid var(--danger);">
+                <h5 class="mb-0" style="color: var(--danger);">
+                    <i class="bi bi-exclamation-triangle-fill"></i> Konfirmasi Hapus
+                </h5>
+            </div>
+            <div class="card-body text-center py-4">
+                <div class="mb-4">
+                    <div class="bg-danger bg-opacity-10 p-4 rounded-circle d-inline-block">
+                        <i class="bi bi-building-x display-3" style="color: var(--danger);"></i>
+                    </div>
+                </div>
+                
+                <h5 class="mb-3">Apakah Anda yakin ingin menghapus jurusan ini?</h5>
+                
+                <div class="alert alert-warning text-start">
+                    <div class="row g-2">
+                        <div class="col-5 text-muted"><strong>Nama Jurusan:</strong></div>
+                        <div class="col-7"><strong>{{ jurusan.nama }}</strong></div>
+                        
+                        <div class="col-5 text-muted"><strong>Kontak:</strong></div>
+                        <div class="col-7">{{ jurusan.kontak }}</div>
+                        
+                        <div class="col-5 text-muted"><strong>Alamat:</strong></div>
+                        <div class="col-7">{{ jurusan.alamat }}</div>
+                        
+                        <div class="col-5 text-muted"><strong>Mahasiswa:</strong></div>
+                        <div class="col-7">
+                            <span class="badge" style="background: var(--accent);">{{ jurusan.mahasiswa_list.count }} orang</span>
+                        </div>
+                    </div>
+                </div>
+
+                {% if jurusan.mahasiswa_list.count > 0 %}
+                <div class="alert alert-info text-start">
+                    <i class="bi bi-info-circle"></i> 
+                    Mahasiswa yang terdaftar di jurusan ini tidak akan dihapus, tetapi field jurusan mereka akan menjadi kosong.
+                </div>
+                {% endif %}
+
+                <p class="text-muted mb-4">
+                    <i class="bi bi-info-circle"></i> 
+                    Data yang sudah dihapus tidak dapat dikembalikan!
+                </p>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex gap-2 justify-content-center">
+                        <a href="{% url 'jurusan_detail' jurusan.pk %}" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Batal
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash-fill"></i> Ya, Hapus
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

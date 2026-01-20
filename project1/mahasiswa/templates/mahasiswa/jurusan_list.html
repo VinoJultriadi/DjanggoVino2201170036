@@ -1,0 +1,80 @@
+{% extends 'mahasiswa/base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+            <h1><i class="bi bi-building" style="color: var(--accent);"></i> Daftar Jurusan</h1>
+            <p class="text-muted mb-0">Kelola informasi jurusan dan kontak</p>
+        </div>
+        <a href="{% url 'jurusan_create' %}" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Tambah Jurusan
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    {% if jurusan_list %}
+        {% for jurusan in jurusan_list %}
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-start mb-3">
+                        <div class="bg-primary bg-opacity-10 p-3 rounded-circle me-3">
+                            <i class="bi bi-mortarboard-fill" style="color: var(--primary); font-size: 1.5rem;"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h5 class="mb-1">{{ jurusan.nama }}</h5>
+                            <span class="badge" style="background: var(--accent);">
+                                <i class="bi bi-people-fill"></i> {{ jurusan.mahasiswa_list.count }} Mahasiswa
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-2">
+                        <div class="d-flex align-items-center text-muted">
+                            <i class="bi bi-telephone-fill me-2" style="color: var(--success);"></i>
+                            <small>{{ jurusan.kontak }}</small>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="d-flex align-items-start text-muted">
+                            <i class="bi bi-geo-alt-fill me-2 mt-1" style="color: var(--danger);"></i>
+                            <small>{{ jurusan.alamat }}</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-white border-0 pt-0">
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'jurusan_detail' jurusan.pk %}" class="btn btn-sm btn-info flex-grow-1">
+                            <i class="bi bi-eye-fill"></i> Detail
+                        </a>
+                        <a href="{% url 'jurusan_update' jurusan.pk %}" class="btn btn-sm btn-warning">
+                            <i class="bi bi-pencil-fill"></i>
+                        </a>
+                        <a href="{% url 'jurusan_delete' jurusan.pk %}" class="btn btn-sm btn-danger">
+                            <i class="bi bi-trash-fill"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body text-center py-5">
+                    <div class="mb-4">
+                        <i class="bi bi-inbox display-1" style="color: var(--border-color);"></i>
+                    </div>
+                    <h5 class="text-muted mb-3">Belum ada data jurusan</h5>
+                    <a href="{% url 'jurusan_create' %}" class="btn btn-primary">
+                        <i class="bi bi-plus-circle"></i> Tambah Jurusan Pertama
+                    </a>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

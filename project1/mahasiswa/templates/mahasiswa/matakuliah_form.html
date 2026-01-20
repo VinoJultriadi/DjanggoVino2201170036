@@ -1,0 +1,95 @@
+{% extends 'mahasiswa/base.html' %}
+
+{% block content %}
+<div class="page-header mb-4">
+    <h1>
+        <i class="bi bi-book-fill" style="color: var(--accent);"></i> 
+        {{ action }} Mata Kuliah
+    </h1>
+    <p class="text-muted mb-0">Lengkapi formulir di bawah ini</p>
+</div>
+
+<div class="card">
+    <div class="card-body">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.nama_mk.id_for_label }}" class="form-label">
+                            Nama Mata Kuliah <span class="text-danger">*</span>
+                        </label>
+                        {{ form.nama_mk }}
+                        {% if form.nama_mk.errors %}
+                        <div class="text-danger small mt-1">{{ form.nama_mk.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.kode_mk.id_for_label }}" class="form-label">
+                                Kode Mata Kuliah <span class="text-danger">*</span>
+                            </label>
+                            {{ form.kode_mk }}
+                            {% if form.kode_mk.errors %}
+                            <div class="text-danger small mt-1">{{ form.kode_mk.errors.0 }}</div>
+                            {% endif %}
+                            <small class="text-muted">Contoh: TIF101</small>
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            <label for="{{ form.sks.id_for_label }}" class="form-label">
+                                SKS <span class="text-danger">*</span>
+                            </label>
+                            {{ form.sks }}
+                            {% if form.sks.errors %}
+                            <div class="text-danger small mt-1">{{ form.sks.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            <label for="{{ form.semester.id_for_label }}" class="form-label">
+                                Semester <span class="text-danger">*</span>
+                            </label>
+                            {{ form.semester }}
+                            {% if form.semester.errors %}
+                            <div class="text-danger small mt-1">{{ form.semester.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.dosen_mk.id_for_label }}" class="form-label">
+                            Dosen Pengampu
+                        </label>
+                        {{ form.dosen_mk }}
+                        {% if form.dosen_mk.errors %}
+                        <div class="text-danger small mt-1">{{ form.dosen_mk.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.mhs_mk.id_for_label }}" class="form-label">
+                            Mahasiswa yang Mengambil
+                        </label>
+                        {{ form.mhs_mk }}
+                        {% if form.mhs_mk.errors %}
+                        <div class="text-danger small mt-1">{{ form.mhs_mk.errors.0 }}</div>
+                        {% endif %}
+                        <small class="text-muted d-block mt-1">
+                            <i class="bi bi-info-circle"></i> Tahan Ctrl (Windows) atau Cmd (Mac) untuk memilih multiple mahasiswa
+                        </small>
+                    </div>
+
+                    <div class="d-flex gap-2 justify-content-end">
+                        <a href="{% if matakuliah %}{% url 'matakuliah_detail' matakuliah.pk %}{% else %}{% url 'matakuliah_list' %}{% endif %}" 
+                           class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Batal
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i> Simpan
+                        </button>
+                    </div>
+                </form>
+    </div>
+</div>
+{% endblock %}

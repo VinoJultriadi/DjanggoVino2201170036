@@ -1,0 +1,184 @@
+{% extends 'mahasiswa/base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+            <h1><i class="bi bi-person-badge-fill" style="color: var(--accent);"></i> Daftar Dosen</h1>
+            <p class="text-muted mb-0">Kelola dan pantau data dosen</p>
+        </div>
+        <div>
+            <a href="{% url 'dosen_create' %}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Tambah Dosen
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Search & Filter -->
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-6">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input type="text" name="search" class="form-control" 
+                           placeholder="Cari nama, NIDN, atau email..." 
+                           value="{{ search_query }}">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <select name="homebase" class="form-select">
+                    <option value="">Semua Homebase</option>
+                    {% for jur in all_jurusan %}
+                    <option value="{{ jur.id }}" {% if homebase_filter == jur.id|stringformat:"s" %}selected{% endif %}>
+                        {{ jur.nama }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary flex-grow-1">
+                        <i class="bi bi-funnel"></i> Filter
+                    </button>
+                    <a href="{% url 'dosen_list' %}" class="btn btn-secondary">
+                        <i class="bi bi-x-circle"></i> Reset
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        {% if dosen %}
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th width="5%" class="text-center">No</th>
+                        <th width="25%">Nama</th>
+                        <th width="15%">NIDN</th>
+                        <th width="20%">Email</th>
+                        <th width="13%">No. HP</th>
+                        <th width="12%">Homebase</th>
+                        <th width="10%" class="text-center">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for dsn in dosen %}
+                    <tr>
+                        <td class="text-center text-muted">{{ forloop.counter|add:dosen.start_index }}</td>
+                        <td><strong>{{ dsn.nama }}</strong></td>
+                        <td><span class="badge bg-secondary">{{ dsn.nidn }}</span></td>
+                        <td class="text-muted small">{{ dsn.email }}</td>
+                        <td class="text-muted small">{{ dsn.no_hp }}</td>
+                        <td>
+                            {% if dsn.homebase %}
+                            <span class="badge" style="background: var(--accent);">{{ dsn.homebase.nama }}</span>
+                            {% else %}
+                            <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="d-flex gap-2 justify-content-center">
+                                <a href="{% url 'dosen_detail' dsn.pk %}" 
+                                   class="btn btn-sm btn-info" 
+                                   title="Detail">
+                                    <i class="bi bi-eye-fill"></i>
+                                </a>
+                                <a href="{% url 'dosen_update' dsn.pk %}" 
+                                   class="btn btn-sm btn-warning" 
+                                   title="Edit">
+                                    <i class="bi bi-pencil-fill"></i>
+                                </a>
+                                <a href="{% url 'dosen_delete' dsn.pk %}" 
+                                   class="btn btn-sm btn-danger" 
+                                   title="Hapus">
+                                    <i class="bi bi-trash-fill"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        {% if dosen.has_other_pages %}
+        <div class="p-3 border-top">
+            <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-center mb-0">
+                    {% if dosen.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page=1{% if search_query %}&search={{ search_query }}{% endif %}{% if homebase_filter %}&homebase={{ homebase_filter }}{% endif %}">
+                            <i class="bi bi-chevron-double-left"></i>
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ dosen.previous_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if homebase_filter %}&homebase={{ homebase_filter }}{% endif %}">
+                            <i class="bi bi-chevron-left"></i>
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    {% for num in dosen.paginator.page_range %}
+                        {% if dosen.number == num %}
+                        <li class="page-item active">
+                            <span class="page-link">{{ num }}</span>
+                        </li>
+                        {% elif num > dosen.number|add:'-3' and num < dosen.number|add:'3' %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ num }}{% if search_query %}&search={{ search_query }}{% endif %}{% if homebase_filter %}&homebase={{ homebase_filter }}{% endif %}">{{ num }}</a>
+                        </li>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if dosen.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ dosen.next_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if homebase_filter %}&homebase={{ homebase_filter }}{% endif %}">
+                            <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ dosen.paginator.num_pages }}{% if search_query %}&search={{ search_query }}{% endif %}{% if homebase_filter %}&homebase={{ homebase_filter }}{% endif %}">
+                            <i class="bi bi-chevron-double-right"></i>
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </nav>
+            <div class="text-center text-muted mt-3">
+                <small>Menampilkan {{ dosen.start_index }} - {{ dosen.end_index }} dari {{ dosen.paginator.count }} dosen</small>
+            </div>
+        </div>
+        {% endif %}
+        {% else %}
+        <div class="text-center py-5">
+            <div class="mb-4">
+                <i class="bi bi-inbox display-1" style="color: var(--border-color);"></i>
+            </div>
+            <h5 class="text-muted mb-3">
+                {% if search_query or homebase_filter %}
+                Tidak ada hasil yang ditemukan
+                {% else %}
+                Belum ada data dosen
+                {% endif %}
+            </h5>
+            {% if search_query or homebase_filter %}
+            <a href="{% url 'dosen_list' %}" class="btn btn-secondary">
+                <i class="bi bi-x-circle"></i> Reset Filter
+            </a>
+            {% else %}
+            <a href="{% url 'dosen_create' %}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Tambah Dosen Pertama
+            </a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

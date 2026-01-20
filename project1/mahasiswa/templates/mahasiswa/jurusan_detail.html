@@ -1,0 +1,143 @@
+{% extends 'mahasiswa/base.html' %}
+
+{% block content %}
+<div class="row">
+    <!-- Jurusan Info -->
+    <div class="col-lg-5 mb-4">
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="bg-primary bg-opacity-10 p-3 rounded-circle me-3">
+                        <i class="bi bi-building display-6" style="color: var(--primary);"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <h3 class="mb-1">{{ jurusan.nama }}</h3>
+                        <span class="badge" style="background: var(--accent);">
+                            <i class="bi bi-people-fill"></i> {{ mahasiswa_list.count }} Mahasiswa
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-info-circle" style="color: var(--accent);"></i> Informasi Kontak
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <div class="p-3 bg-light rounded">
+                        <div class="d-flex align-items-start">
+                            <i class="bi bi-telephone-fill me-3 mt-1" style="color: var(--success);"></i>
+                            <div>
+                                <small class="text-muted d-block">Nomor Telepon</small>
+                                <strong>{{ jurusan.kontak }}</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="p-3 bg-light rounded">
+                        <div class="d-flex align-items-start">
+                            <i class="bi bi-geo-alt-fill me-3 mt-1" style="color: var(--danger);"></i>
+                            <div>
+                                <small class="text-muted d-block">Alamat</small>
+                                <span>{{ jurusan.alamat }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-2">
+                    <div class="col-6">
+                        <div class="p-2 bg-light rounded text-center">
+                            <small class="text-muted d-block">Dibuat</small>
+                            <small>{{ jurusan.created_at|date:"d/m/Y" }}</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-2 bg-light rounded text-center">
+                            <small class="text-muted d-block">Diupdate</small>
+                            <small>{{ jurusan.updated_at|date:"d/m/Y" }}</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 justify-content-between mt-3">
+            <a href="{% url 'jurusan_list' %}" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Kembali
+            </a>
+            <div class="d-flex gap-2">
+                <a href="{% url 'jurusan_update' jurusan.pk %}" class="btn btn-warning">
+                    <i class="bi bi-pencil-fill"></i> Edit
+                </a>
+                <a href="{% url 'jurusan_delete' jurusan.pk %}" class="btn btn-danger">
+                    <i class="bi bi-trash-fill"></i> Hapus
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mahasiswa List -->
+    <div class="col-lg-7">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-people-fill" style="color: var(--accent);"></i> Daftar Mahasiswa
+                </h5>
+            </div>
+            <div class="card-body p-0">
+                {% if mahasiswa_list %}
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th width="5%" class="text-center">No</th>
+                                <th width="35%">Nama</th>
+                                <th width="20%">NPM</th>
+                                <th width="30%">Email</th>
+                                <th width="10%" class="text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for mhs in mahasiswa_list %}
+                            <tr>
+                                <td class="text-center text-muted">{{ forloop.counter }}</td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-primary bg-opacity-10 p-2 rounded-circle me-2">
+                                            <i class="bi bi-person-fill" style="color: var(--primary); font-size: 0.875rem;"></i>
+                                        </div>
+                                        <strong>{{ mhs.nama }}</strong>
+                                    </div>
+                                </td>
+                                <td><span class="badge bg-secondary">{{ mhs.npm }}</span></td>
+                                <td class="text-muted small">{{ mhs.email }}</td>
+                                <td class="text-center">
+                                    <a href="{% url 'mahasiswa_detail' mhs.pk %}" 
+                                       class="btn btn-sm btn-info" 
+                                       title="Detail">
+                                        <i class="bi bi-eye-fill"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="bi bi-inbox display-4" style="color: var(--border-color);"></i>
+                    <p class="text-muted mt-2 mb-0">Belum ada mahasiswa di jurusan ini</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,192 @@
+{% extends 'mahasiswa/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <!-- Header Card with Photo -->
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <img src="{{ mahasiswa.get_photo_url }}" alt="{{ mahasiswa.nama }}" 
+                         class="rounded-circle me-4" 
+                         style="width: 100px; height: 100px; object-fit: cover; border: 3px solid var(--accent);">
+                    <div class="flex-grow-1">
+                        <h3 class="mb-1">{{ mahasiswa.nama }}</h3>
+                        <p class="text-muted mb-2">
+                            <i class="bi bi-person-badge"></i> {{ mahasiswa.npm }}
+                        </p>
+                        {% if mahasiswa.status == 'AKTIF' %}
+                        <span class="badge bg-success">{{ mahasiswa.get_status_display }}</span>
+                        {% elif mahasiswa.status == 'ALUMNI' %}
+                        <span class="badge bg-info">{{ mahasiswa.get_status_display }}</span>
+                        {% else %}
+                        <span class="badge bg-secondary">{{ mahasiswa.get_status_display }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <!-- Basic Info -->
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="bi bi-info-circle" style="color: var(--accent);"></i> Informasi Dasar
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <div class="p-3 bg-light rounded">
+                                <div class="d-flex align-items-start">
+                                    <i class="bi bi-envelope-fill me-3 mt-1" style="color: var(--accent);"></i>
+                                    <div>
+                                        <small class="text-muted d-block">Email</small>
+                                        <a href="mailto:{{ mahasiswa.email }}" class="text-decoration-none">
+                                            {{ mahasiswa.email }}
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="p-3 bg-light rounded">
+                                <div class="d-flex align-items-start">
+                                    <i class="bi bi-building-fill me-3 mt-1" style="color: var(--accent);"></i>
+                                    <div>
+                                        <small class="text-muted d-block">Jurusan</small>
+                                        {% if mahasiswa.jurusan %}
+                                        <a href="{% url 'jurusan_detail' mahasiswa.jurusan.pk %}" class="text-decoration-none">
+                                            <span class="badge" style="background: var(--accent); font-size: 0.9rem;">
+                                                {{ mahasiswa.jurusan.nama }}
+                                            </span>
+                                        </a>
+                                        {% else %}
+                                        <span class="text-muted">Belum ditentukan</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {% if mahasiswa.no_hp %}
+                        <div class="mb-3">
+                            <div class="p-3 bg-light rounded">
+                                <div class="d-flex align-items-start">
+                                    <i class="bi bi-phone-fill me-3 mt-1" style="color: var(--success);"></i>
+                                    <div>
+                                        <small class="text-muted d-block">No. HP / WhatsApp</small>
+                                        <a href="https://wa.me/{{ mahasiswa.no_hp }}" target="_blank" class="text-decoration-none">
+                                            {{ mahasiswa.no_hp }}
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Info -->
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="bi bi-person-lines-fill" style="color: var(--accent);"></i> Informasi Tambahan
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        {% if mahasiswa.tanggal_lahir %}
+                        <div class="mb-3">
+                            <div class="p-3 bg-light rounded">
+                                <div class="d-flex align-items-start">
+                                    <i class="bi bi-calendar-fill me-3 mt-1" style="color: var(--warning);"></i>
+                                    <div>
+                                        <small class="text-muted d-block">Tanggal Lahir</small>
+                                        <span>{{ mahasiswa.tanggal_lahir|date:"d F Y" }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        {% if mahasiswa.jenis_kelamin %}
+                        <div class="mb-3">
+                            <div class="p-3 bg-light rounded">
+                                <div class="d-flex align-items-start">
+                                    <i class="bi bi-gender-{{ mahasiswa.jenis_kelamin|lower }} me-3 mt-1" style="color: var(--primary);"></i>
+                                    <div>
+                                        <small class="text-muted d-block">Jenis Kelamin</small>
+                                        <span>{{ mahasiswa.get_jenis_kelamin_display }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        {% if mahasiswa.alamat %}
+                        <div class="mb-3">
+                            <div class="p-3 bg-light rounded">
+                                <div class="d-flex align-items-start">
+                                    <i class="bi bi-geo-alt-fill me-3 mt-1" style="color: var(--danger);"></i>
+                                    <div>
+                                        <small class="text-muted d-block">Alamat</small>
+                                        <span>{{ mahasiswa.alamat }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timestamps -->
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row text-center g-3">
+                            <div class="col-md-6">
+                                <div class="p-3 bg-light rounded">
+                                    <i class="bi bi-calendar-plus display-6 text-muted"></i>
+                                    <div class="mt-2">
+                                        <small class="text-muted d-block">Dibuat</small>
+                                        <strong>{{ mahasiswa.created_at|date:"d M Y, H:i" }}</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 bg-light rounded">
+                                    <i class="bi bi-calendar-check display-6 text-muted"></i>
+                                    <div class="mt-2">
+                                        <small class="text-muted d-block">Terakhir Diupdate</small>
+                                        <strong>{{ mahasiswa.updated_at|date:"d M Y, H:i" }}</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="d-flex gap-2 justify-content-between mt-3">
+            <a href="{% url 'mahasiswa_list' %}" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Kembali
+            </a>
+            <div class="d-flex gap-2">
+                <a href="{% url 'mahasiswa_update' mahasiswa.pk %}" class="btn btn-warning">
+                    <i class="bi bi-pencil-fill"></i> Edit
+                </a>
+                <a href="{% url 'mahasiswa_delete' mahasiswa.pk %}" class="btn btn-danger">
+                    <i class="bi bi-trash-fill"></i> Hapus
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

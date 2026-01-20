@@ -1,0 +1,15 @@
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb bg-white p-3 rounded shadow-sm mb-0">
+        {% for crumb in breadcrumbs %}
+        <li class="breadcrumb-item {% if forloop.last %}active{% endif %}">
+            {% if crumb.url and not forloop.last %}
+            <a href="{{ crumb.url }}" class="text-decoration-none">
+                <i class="bi bi-{{ crumb.icon }}"></i> {{ crumb.title }}
+            </a>
+            {% else %}
+            <i class="bi bi-{{ crumb.icon }}"></i> {{ crumb.title }}
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ol>
+</nav>

@@ -1,0 +1,92 @@
+{% extends 'mahasiswa/base.html' %}
+
+{% block content %}
+<div class="page-header mb-4">
+    <h1>
+        <i class="bi bi-person-badge-fill" style="color: var(--accent);"></i> 
+        {{ action }} Dosen
+    </h1>
+    <p class="text-muted mb-0">Lengkapi formulir di bawah ini</p>
+</div>
+
+<div class="card">
+    <div class="card-body">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.nama.id_for_label }}" class="form-label">
+                            Nama Lengkap <span class="text-danger">*</span>
+                        </label>
+                        {{ form.nama }}
+                        {% if form.nama.errors %}
+                        <div class="text-danger small mt-1">{{ form.nama.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.nidn.id_for_label }}" class="form-label">
+                            NIDN <span class="text-danger">*</span>
+                        </label>
+                        {{ form.nidn }}
+                        {% if form.nidn.errors %}
+                        <div class="text-danger small mt-1">{{ form.nidn.errors.0 }}</div>
+                        {% endif %}
+                        <small class="text-muted">Nomor Induk Dosen Nasional</small>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.email.id_for_label }}" class="form-label">
+                                Email <span class="text-danger">*</span>
+                            </label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                            <div class="text-danger small mt-1">{{ form.email.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.no_hp.id_for_label }}" class="form-label">
+                                No. HP/WhatsApp <span class="text-danger">*</span>
+                            </label>
+                            {{ form.no_hp }}
+                            {% if form.no_hp.errors %}
+                            <div class="text-danger small mt-1">{{ form.no_hp.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.homebase.id_for_label }}" class="form-label">
+                            Homebase (Jurusan)
+                        </label>
+                        {{ form.homebase }}
+                        {% if form.homebase.errors %}
+                        <div class="text-danger small mt-1">{{ form.homebase.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.alamat.id_for_label }}" class="form-label">
+                            Alamat Lengkap <span class="text-danger">*</span>
+                        </label>
+                        {{ form.alamat }}
+                        {% if form.alamat.errors %}
+                        <div class="text-danger small mt-1">{{ form.alamat.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-flex gap-2 justify-content-end">
+                        <a href="{% if dosen %}{% url 'dosen_detail' dosen.pk %}{% else %}{% url 'dosen_list' %}{% endif %}" 
+                           class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Batal
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i> Simpan
+                        </button>
+                    </div>
+                </form>
+    </div>
+</div>
+{% endblock %}

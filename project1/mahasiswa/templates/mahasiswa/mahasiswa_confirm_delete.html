@@ -1,0 +1,59 @@
+{% extends 'mahasiswa/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card border-0" style="box-shadow: 0 4px 16px rgba(239, 71, 111, 0.15);">
+            <div class="card-header" style="background: rgba(239, 71, 111, 0.05); border-bottom: 2px solid var(--danger);">
+                <h5 class="mb-0" style="color: var(--danger);">
+                    <i class="bi bi-exclamation-triangle-fill"></i> Konfirmasi Hapus
+                </h5>
+            </div>
+            <div class="card-body text-center py-4">
+                <div class="mb-4">
+                    <div class="bg-danger bg-opacity-10 p-4 rounded-circle d-inline-block">
+                        <i class="bi bi-person-x display-3" style="color: var(--danger);"></i>
+                    </div>
+                </div>
+                
+                <h5 class="mb-3">Apakah Anda yakin ingin menghapus mahasiswa ini?</h5>
+                
+                <div class="alert alert-warning text-start">
+                    <div class="row g-2">
+                        <div class="col-4 text-muted"><strong>Nama:</strong></div>
+                        <div class="col-8"><strong>{{ mahasiswa.nama }}</strong></div>
+                        
+                        <div class="col-4 text-muted"><strong>NPM:</strong></div>
+                        <div class="col-8">{{ mahasiswa.npm }}</div>
+                        
+                        <div class="col-4 text-muted"><strong>Email:</strong></div>
+                        <div class="col-8">{{ mahasiswa.email }}</div>
+                        
+                        {% if mahasiswa.jurusan %}
+                        <div class="col-4 text-muted"><strong>Jurusan:</strong></div>
+                        <div class="col-8">{{ mahasiswa.jurusan.nama }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <p class="text-muted mb-4">
+                    <i class="bi bi-info-circle"></i> 
+                    Data yang sudah dihapus tidak dapat dikembalikan!
+                </p>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex gap-2 justify-content-center">
+                        <a href="{% url 'mahasiswa_detail' mahasiswa.pk %}" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Batal
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash-fill"></i> Ya, Hapus
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
